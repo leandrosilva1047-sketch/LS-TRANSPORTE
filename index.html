@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>LS Transporte | Guincho 24h - Agilidade e Segurança</title>
+  <meta name="description" content="Solicite guincho rápido e seguro 24h pela LS Transporte. Atendimento em toda cidade e região, preço justo e rastreamento em tempo real.">
+  <meta name="theme-color" content="#020403">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700;14..32,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #020403;
+      color: #fff;
+      padding: 18px;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 10%, rgba(95, 255, 0, 0.18), transparent 40%),
+                  radial-gradient(circle at 90% 80%, rgba(95, 255, 0, 0.12), transparent 30%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .app {
+      max-width: 1280px;
+      margin: auto;
+      border: 1px solid rgba(133, 255, 0, 0.35);
+      border-radius: 32px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(0px);
+      box-shadow: 0 0 45px rgba(95, 255, 0, 0.2);
+      transition: box-shadow 0.2s;
+    }
+
+    /* GRID PRINCIPAL */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1.05fr;
+      min-height: 680px;
+    }
+
+    .panel {
+      padding: 28px 26px;
+      border-right: 1px solid rgba(133, 255, 0, 0.22);
+      transition: background 0.2s;
+    }
+
+    .panel:last-child {
+      border-right: none;
+    }
+
+    /* LOGO */
+    .logo {
+      width: 100%;
+      max-width: 330px;
+      display: block;
+      margin: 0 auto 28px;
+      filter: drop-shadow(0 0 18px rgba(95, 255, 0, 0.4));
+      transition: transform 0.2s ease;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .neon {
+      color: #7cff00;
+      text-shadow: 0 0 6px rgba(124, 255, 0, 0.5);
+    }
+
+    .hero p {
+      color: #e0e0e0;
+      font-weight: 400;
+    }
+
+    /* FEATURES */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 32px 0;
+    }
+
+    .feature {
+      flex: 1;
+      padding: 12px 6px;
+      text-align: center;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .feature:hover {
+      border-color: rgba(124, 255, 0, 0.2);
+      background: rgba(124, 255, 0, 0.05);
+    }
+
+    .ico {
+      font-size: 32px;
+      color: #7cff00;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    /* BOTÕES */
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      display: inline-block;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #62ff00, #9dff00);
+      color: #061000;
+      box-shadow: 0 6px 14px rgba(117, 255, 0, 0.25);
+      font-weight: 800;
+    }
+
+    .btn-green:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 10px 20px rgba(117, 255, 0, 0.3);
+    }
+
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-dark:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #7cff00;
+    }
+
+    .tag {
+      margin-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #ddd;
+    }
+
+    .online {
+      border: 1px solid rgba(124, 255, 0, 0.5);
+      border-radius: 40px;
+      padding: 6px 16px;
+      color: #7cff00;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-align: center;
+      background: rgba(124, 255, 0, 0.08);
+    }
+
+    .title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -0.3px;
+    }
+
+    .title span {
+      color: #7cff00;
+    }
+
+    /* STEPS */
+    .steps {
+      display: flex;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .step {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #202326;
+      border: 1px solid #3a4045;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .step.active {
+      background: #7cff00;
+      color: #061000;
+      box-shadow: 0 0 8px #7cff00;
+    }
+
+    .line {
+      height: 3px;
+      background: #2b2f31;
+      flex: 1;
+      min-width: 12px;
+    }
+
+    /* FORM */
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .field label span {
+      color: #7cff00;
+    }
+
+    .input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #0d1214;
+      border: 1px solid #2c3438;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #7cff00;
+      box-shadow: 0 0 0 3px rgba(124, 255, 0, 0.2);
+      background: #11191c;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    /* SERVIÇOS GRID */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .service {
+      border: 1px solid #2e3537;
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .service.active {
+      border-color: #7cff00;
+      background: rgba(124, 255, 0, 0.12);
+      color: #b0ff70;
+      box-shadow: 0 0 0 1px #7cff00;
+    }
+
+    .service .car {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .service small {
+      display: block;
+      color: #bbb;
+      font-size: 0.7rem;
+    }
+
+    .secure {
+      text-align: center;
+      color: #aaa;
+      margin-top: 16px;
+      font-size: 0.8rem;
+    }
+
+    /* PREÇO e RESUMO */
+    .price-card {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(20, 30, 20, 0.4), rgba(0, 0, 0, 0.5));
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .price {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #7cff00;
+      text-shadow: 0 0 12px rgba(124, 255, 0, 0.4);
+      letter-spacing: -1px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+      margin-top: 20px;
+      padding-top: 18px;
+      gap: 16px;
+    }
+
+    .meta b {
+      display: block;
+      font-size: 1.2rem;
+    }
+
+    .meta span {
+      color: #bbb;
+      font-weight: 300;
+    }
+
+    /* MAPA SIMULADO */
+    .map {
+      height: 300px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+      position: relative;
+      background: #0b1215;
+      margin: 16px 0;
+      background-image: linear-gradient(35deg, transparent 48%, rgba(124, 255, 0, 0.2) 49%, rgba(124, 255, 0, 0.2) 50%, transparent 51%), linear-gradient(120deg, transparent 48%, rgba(255, 255, 255, 0.07) 49%, rgba(255, 255, 255, 0.07) 50%, transparent 51%);
+      background-size: 90px 90px, 120px 120px;
+    }
+
+    .route {
+      position: absolute;
+      left: 16%;
+      top: 62%;
+      width: 66%;
+      height: 38%;
+      border-top: 5px solid #7cff00;
+      border-right: 5px solid #7cff00;
+      border-radius: 70% 45% 20% 0;
+      transform: rotate(-12deg);
+      filter: drop-shadow(0 0 6px #7cff00);
+      opacity: 0.8;
+    }
+
+    .pin1,
+    .pin2 {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .pin1 {
+      left: 16%;
+      bottom: 25%;
+      background: #246dff;
+      border: 3px solid #9cc1ff;
+    }
+
+    .pin2 {
+      right: 10%;
+      top: 18%;
+      background: #16d12b;
+      border: 3px solid #55ff65;
+    }
+
+    .map-card {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 16px;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(124, 255, 0, 0.3);
+      border-radius: 20px;
+      padding: 12px 16px;
+    }
+
+    .summary {
+      color: #e0e0e0;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px;
+      border-radius: 18px;
+    }
+
+    /* BOTTOM BAR */
+    .bottom {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      padding: 20px 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .nav div {
+      flex: 1;
+      padding: 10px 6px;
+      color: #ccc;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .nav .active {
+      color: #7cff00;
+      background: rgba(124, 255, 0, 0.1);
+    }
+
+    .support {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 12px 18px;
+      color: #ddd;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .support b {
+      color: #7cff00;
+    }
+
+    /* responsive */
+    @media (max-width: 980px) {
+      body {
+        padding: 12px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        border-right: none;
+        border-bottom: 1px solid rgba(133, 255, 0, 0.22);
+        padding: 24px 20px;
+      }
+      .bottom {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .services {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .price {
+        font-size: 2.6rem;
+      }
+      .title {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .features {
+        flex-direction: column;
+      }
+      .nav div {
+        font-size: 0.7rem;
+      }
+    }
+
+    button {
+      background: none;
+      border: none;
+    }
+
+    .tooltip {
+      border-bottom: 1px dotted #7cff00;
+      cursor: help;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="grid">
+    <!-- PAINEL 1: APRESENTAÇÃO -->
+    <div class="panel">
+      <div class="hero">
+        <div class="logo">🚛 LS TRANSPORTE</div>
+        <h1>Guincho <span class="neon">rápido, seguro</span> e 24h</h1>
+        <p>Atendimento 24 horas para toda a cidade e região. Conte com a LS Transporte sempre que precisar!</p>
+        <div class="features">
+          <div class="feature"><div class="ico">🛡️</div> Segurança Total</div>
+          <div class="feature"><div class="ico">🕒</div> Atendimento 24h</div>
+          <div class="feature"><div class="ico">📍</div> Cobertura Completa</div>
+        </div>
+        <a href="#" class="btn btn-green" id="btnSolicitarTop">🚛 SOLICITAR GUINCHO</a>
+        <a href="tel:+5567992214848" class="btn btn-dark">📞 LIGAR AGORA</a>
+        <div class="tag">
+          <span>🛡️ Profissionalismo e confiança que você pode contar!</span>
+          <div class="online">🟢 24h Online</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL 2: FORMULÁRIO -->
+    <div class="panel">
+      <div class="title"><span>1.</span> INFORMAÇÕES DO SERVIÇO</div>
+      <div class="steps">
+        <div class="step active">1</div><div class="line"></div>
+        <div class="step">2</div><div class="line"></div>
+        <div class="step">3</div><div class="line"></div>
+        <div class="step">4</div>
+      </div>
+      <div class="field"><label>📌 Onde está o veículo? <span>*</span></label><input type="text" id="origem" class="input" placeholder="Ex: Av. Marginal, 1200" value="Av. Brasil, 500"></div>
+      <div class="field"><label>🎯 Para onde deseja levar? <span>*</span></label><input type="text" id="destino" class="input" placeholder="Oficina ou endereço" value="Auto Mecânica Central"></div>
+      <div class="field"><label>👤 Seu nome</label><input type="text" id="nome" class="input" placeholder="Nome completo" value="Carlos Silva"></div>
+      <div class="field"><label>📱 WhatsApp com DDD</label><input type="tel" id="whatsapp" class="input" placeholder="(67) 99221-4848" value="67992214848"></div>
+      <div class="field"><label>📏 Distância estimada em km</label><input type="number" id="distancia" class="input" placeholder="Ex: 15" value="12.4" step="any"></div>
+
+      <div>Tipo de serviço</div>
+      <div class="services" id="servicesGroup">
+        <div class="service active" onclick="selecionar(this,'Carro')"><div class="car">🚗</div> Carro<small>Até 40 km</small></div>
+        <div class="service" onclick="selecionar(this,'Utilitário / SUV')"><div class="car">🚙</div> Utilitário / SUV<small>Saída R$ 180</small></div>
+        <div class="service" onclick="selecionar(this,'Táxi')"><div class="car">🚕</div> Táxi<small>Saída R$ 80</small></div>
+        <div class="service" onclick="selecionar(this,'BR / Estrada')"><div class="car">🛣️</div> BR / Estrada<small>R$ 3,50/km</small></div>
+      </div>
+
+      <div class="field"><label>📝 Observações</label><textarea id="obs" placeholder="Informações adicionais (modelo, pátio, etc)"></textarea></div>
+      <button id="calcularBtn" class="btn btn-green" style="margin-top: 6px;">💲 CALCULAR VALOR →</button>
+      <div class="secure">🔒 Seus dados estão protegidos</div>
+    </div>
+
+    <!-- PAINEL 3: RESUMO E AÇÃO -->
+    <div class="panel">
+      <div class="title"><span>2.</span> RESUMO E VALOR</div>
+      <div class="price-card">
+        <div class="price" id="valor">R$ 150,00</div>
+        <div class="meta">
+          <div><b id="tempo">18 min</b><span>Tempo estimado</span></div>
+          <div><b id="kmResumo">12,4 km</b><span>Distância estimada</span></div>
+        </div>
+      </div>
+      <div class="summary" id="resumo"><b>Serviço:</b> Carro<br><b>Origem:</b> Av. Brasil, 500<br><b>Destino:</b> Auto Mecânica Central</div>
+      <div class="map" id="mapBox">
+        <div class="route"></div>
+        <div class="pin1">📍</div>
+        <div class="pin2">🚛</div>
+        <div class="map-card"><b>🟢 Guincho mais próximo disponível!</b><p>Acompanhe em tempo real após confirmar.</p></div>
+      </div>
+      <div class="secure">Preencha os dados e clique em calcular valor.</div>
+      <a href="#" id="whatsBtn" class="btn btn-green" style="margin-top: 14px;">💬 CONFIRMAR CHAMADO VIA WHATSAPP</a>
+      <a href="tel:+5567992214848" class="btn btn-dark">📞 LIGAR AGORA</a>
+      <div class="tag" style="justify-content: center;">🛡️ Atendimento rápido e seguro para você e seu veículo! ★★★★★</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="nav">
+      <div class="active">🏠 Início</div><div>🚚 Serviços</div><div>📋 Histórico</div><div>ℹ️ Sobre</div>
+    </div>
+    <div class="support"><b>🎧 ATENDIMENTO 24H</b><br>Estamos sempre prontos para ajudar!</div>
+  </div>
+</div>
+
+<script>
+  // CONSTANTES
+  const telefoneLS = '5567992214848';
+  let servico = 'Carro';
+
+  // helpers
+  function money(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+
+  function precoCompleto(km, tipo) {
+    let kmVal = typeof km === 'number' && !isNaN(km) ? km : 0;
+    if (tipo === 'Táxi') return 80;
+    if (tipo === 'Utilitário / SUV') return kmVal <= 40 ? 180 : Math.round(180 + (kmVal - 40) * 3.5);
+    if (tipo === 'BR / Estrada') return Math.round(kmVal * 3.5);
+    // Carro padrão
+    return kmVal <= 40 ? 150 : Math.round(180 + (kmVal - 40) * 3.5);
+  }
+
+  function atualizarResumoValor() {
+    let nome = document.getElementById('nome').value.trim();
+    let zap = document.getElementById('whatsapp').value.trim();
+    let origem = document.getElementById('origem').value.trim();
+    let destino = document.getElementById('destino').value.trim();
+    let kmRaw = document.getElementById('distancia').value;
+    let km = parseFloat(kmRaw) || 0;
+    let obs = document.getElementById('obs').value.trim();
+
+    let valorTotal = precoCompleto(km, servico);
+    document.getElementById('valor').innerText = money(valorTotal);
+    document.getElementById('kmResumo').innerHTML = (km || 0).toLocaleString('pt-BR') + ' km';
+    let tempoMin = Math.max(12, Math.round((km || 12) * 1.4));
+    document.getElementById('tempo').innerText = tempoMin + ' min';
+    
+    let origemShow = origem || 'não informado';
+    let destinoShow = destino || 'não informado';
+    document.getElementById('resumo').innerHTML = `<b>Serviço:</b> ${servico}<br><b>Origem:</b> ${origemShow}<br><b>Destino:</b> ${destinoShow}<br><b>Distância:</b> ${km} km`;
+
+    // Construir mensagem whatsapp
+    let msg = `Olá, LS Transporte! Quero solicitar um guincho.\n\n` +
+      `Nome: ${nome || 'não informado'}\n` +
+      `WhatsApp: ${zap || 'não informado'}\n` +
+      `Serviço: ${servico}\n` +
+      `Origem: ${origemShow}\n` +
+      `Destino: ${destinoShow}\n` +
+      `Distância estimada: ${km} km\n` +
+      `Valor estimado: ${money(valorTotal)}\n` +
+      `Observações: ${obs || 'nenhuma'}\n\nAguardo confirmação.`;
+    let linkWhats = `https://wa.me/${telefoneLS}?text=${encodeURIComponent(msg)}`;
+    let whatsBtn = document.getElementById('whatsBtn');
+    if (whatsBtn) whatsBtn.href = linkWhats;
+  }
+
+  function selecionar(el, tipo) {
+    document.querySelectorAll('.service').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    servico = tipo;
+    atualizarResumoValor();
+  }
+
+  function calcularComValidacao() {
+    let origem = document.getElementById('origem').value.trim();
+    let destino = document.getElementById('destino').value.trim();
+    if (!origem || !destino) {
+      alert('Por favor, preencha a origem e o destino para calcular o valor.');
+      return;
+    }
+    atualizarResumoValor();
+  }
+
+  // eventos e inicialização
+  document.getElementById('calcularBtn').addEventListener('click', calcularComValidacao);
+  document.getElementById('btnSolicitarTop').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('.panel:nth-child(2)').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // escutar mudanças nos campos inputs
+  const inputs = ['origem', 'destino', 'nome', 'whatsapp', 'distancia', 'obs'];
+  inputs.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => atualizarResumoValor());
+  });
+
+  // inicializa valores padrão com UI e link whatsapp
+  window.addEventListener('DOMContentLoaded', () => {
+    atualizarResumoValor();
+    // Inicializa evento para serviços ativo carro
+    const primeiroServico = document.querySelector('.service.active');
+    if (primeiroServico && primeiroServico.getAttribute('onclick')) {
+      // já definido
+    }
+  });
+</script>
+</body>
+</html>
